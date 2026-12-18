@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*
+.DS_Store
+
+# Playwright output
+/test-results/
+/playwright-report/
+/blob-report/

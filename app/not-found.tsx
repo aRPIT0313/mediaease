@@ -1,0 +1,2 @@
+import Link from 'next/link';import {Header,Footer} from '@/components/SiteChrome';
+export default function NotFound(){return <><Header/><main className="legal-content" style={{textAlign:'center',marginTop:80,marginBottom:80}}><div className="category-label">404 — NOT FOUND</div><h1 style={{fontSize:42}}>That page went missing.</h1><p>The page may have moved or the link may be incorrect.</p><Link className="nav-cta" href="/">Back to MediaEase</Link></main><Footer/></>}
