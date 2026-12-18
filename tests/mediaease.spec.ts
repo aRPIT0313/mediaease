@@ -378,6 +378,20 @@ test.describe('Video browser capabilities and processing', () => {
     expect(downloads).toHaveLength(0);
   });
 
+  test('removing a video during recording cancels immediately and never downloads a frozen partial file', async ({ page }) => {
+    await page.goto('/video-trimmer/');
+    await uploadWebm(page);
+    await moveVideoOffZero(page);
+    const downloads: string[] = [];
+    page.on('download', download => downloads.push(download.suggestedFilename()));
+    await page.getByRole('button', { name: /process & download/i }).click();
+    await expect(page.getByRole('button', { name: /cancel processing/i })).toBeVisible();
+    await page.getByRole('button', { name: 'Remove file' }).click();
+    await expect(page.locator('input[type="file"]')).toBeVisible();
+    await page.waitForTimeout(700);
+    expect(downloads).toHaveLength(0);
+  });
+
   test('video tools fail clearly when captureStream is unavailable', async ({ page }) => {
     await page.goto('/video-trimmer/');
     await uploadWebm(page);
